@@ -8,6 +8,7 @@ import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.*;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.InterfaceID;
+import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.widgets.Widget;
 import net.runelite.api.WorldView;
@@ -107,6 +108,17 @@ public class GroupIronmenTrackerPlugin extends Plugin {
         String playerName = client.getLocalPlayer().getName();
         dataManager.getQuests().update(new QuestState(playerName, client));
         dataManager.getAchievementDiary().update(new AchievementDiaryState(playerName, client));
+        updatePlayTime(playerName);
+    }
+
+    private void updatePlayTime(String playerName) {
+        // The account-summary playtime varc is in minutes and only refreshes at login. It reads 0
+        // until the account summary has been populated, so skip until we have a real value; the
+        // next infrequent update will pick it up.
+        int minutes = client.getVarcIntValue(VarClientID.ACCOUNT_SUMMARY_PLAYTIME);
+        if (minutes > 0) {
+            dataManager.getPlaytime().update(new PlayTimeState(playerName, minutes));
+        }
     }
 
     @Subscribe

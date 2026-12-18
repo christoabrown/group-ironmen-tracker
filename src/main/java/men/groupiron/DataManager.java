@@ -54,6 +54,8 @@ public class DataManager {
     @Getter
     private final DataState achievementDiary = new DataState("diary_vars", false);
     @Getter
+    private final DataState playtime = new DataState("playtime", false);
+    @Getter
     private final DepositedItems deposited = new DepositedItems();
 
     public void submitToApi() {
@@ -100,6 +102,7 @@ public class DataManager {
             seedVault.consumeState(updates);
             potionStorage.consumeState(updates);
             achievementDiary.consumeState(updates);
+            playtime.consumeState(updates);
             collectionLogV2Manager.consumeClogItems(updates);
 
             if (updates.size() > 1) {
@@ -146,6 +149,7 @@ public class DataManager {
         seedVault.restoreState();
         potionStorage.restoreState();
         achievementDiary.restoreState();
+        playtime.restoreState();
     }
 
     private String baseUrl() {
